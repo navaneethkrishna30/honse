@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "horse-gear",
+  "version": "${version}",
+  "name": "Horse Gear",
+  "description": "Horseshoes, and horse armor that wears out and can be enchanted like your own armor.",
+  "authors": [
+    "Nav"
+  ],
+  "contact": {
+    "homepage": "https://github.com/navaneethkrishna30/horse-gear",
+    "sources": "https://github.com/navaneethkrishna30/horse-gear",
+    "issues": "https://github.com/navaneethkrishna30/horse-gear/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.horsegear.HorseGear"
+    ],
+    "client": [
+      "dev.horsegear.client.HorseGearClient"
+    ]
+  },
+  "mixins": [
+    "horse-gear.mixins.json",
+    {
+      "config": "horse-gear.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "fabric-api": "*",
+    "minecraft": ">=26.3"
+  },
+  "icon": "assets/horse-gear/icon.png"
+}
