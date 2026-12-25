@@ -34,6 +34,24 @@ public class MakeTextures {
             "ohhlmmo..ommmddo",
             "ommmddo..odddddo",
             ".ooooo....ooooo."};
+    /** The classic shape for the inventory. Like vanilla boots: three empty rows above and below, so the durability bar fits. */
+    static final String[] INVENTORY = {
+            "................",
+            "................",
+            "................",
+            ".....oooooo.....",
+            "...oohhlllmoo...",
+            "..ohhlllmmmmdo..",
+            "..ohlloooommdo..",
+            "..ohlo....omdo..",
+            "..odlo....omoo..",
+            "..ohlo....omdo..",
+            "..odlo....omoo..",
+            "..ohhlo..ommdo..",
+            "...oooo..oooo...",
+            "................",
+            "................",
+            "................"};
     static final String[] SMALL = {
             "..oooooo..",
             ".ohhhllmo.",
@@ -105,7 +123,7 @@ static BufferedImage icon(String style, int[] metal) {
         if (style.equals("tilted")) return tilted(metal);
         BufferedImage out = image(16, 16);
         switch (style) {
-            case "classic" -> stamp(out, CLASSIC, metal, 0, 0);
+            case "classic" -> stamp(out, INVENTORY, metal, 0, 0);
             case "pair" -> { stamp(out, SMALL, metal, 6, 0); stamp(out, SMALL, metal, 0, 6); }
             case "heavy" -> stamp(out, HEAVY, metal, 0, 0);
             default -> throw new IllegalArgumentException(style);
@@ -113,12 +131,19 @@ static BufferedImage icon(String style, int[] metal) {
         return out;
     }
 
-    /** On the hoof: a rim that is open at the heel, with nail heads, and a toe clip above it. */
+    static BufferedImage logo(int[] metal) {
+        BufferedImage out = image(16, 16);
+        stamp(out, CLASSIC, metal, 0, 0);
+        return out;
+    }
+
+    /** On the hoof, in the layout of horse armor: a rim that is open at the heel, with nail holes and clips above it. */
     static BufferedImage worn(int[] metal) {
-        BufferedImage out = image(32, 16);
-        String[] rim = {"....llllmmmm", "....llllmmmm", "....llllmmmm", "....llllmmmm", "lolmhhhhmolod..d"};
-        stamp(out, rim, metal, 0, 0);
-        stamp(out, new String[]{".hhll", "mhlmdd"}, metal, 0, 6);
+        BufferedImage out = image(64, 64);
+        // Outer side, front, inner side, back of the leg: its two lowest rows
+        stamp(out, new String[]{"..m..hl..m......", "mololhhlololm..m"}, metal, 48, 34);
+        // From below
+        stamp(out, new String[]{"mllm", "m..m", "m..m", "mllm"}, metal, 56, 21);
         return out;
     }
 
@@ -145,16 +170,19 @@ static BufferedImage icon(String style, int[] metal) {
             save(worn(metal.getValue()), textures + "entity/equipment/horse_body/" + name);
         }
 
-        // Empty slot: only the outline, in the grey of the other slots
+        // Empty slot: only the edge of the shape, in the grey of vanilla's horse armor slot
         BufferedImage slot = image(16, 16);
-        for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) if (CLASSIC[y].charAt(x) == 'o') slot.setRGB(x, y, 0xFF555555);
+        for (int y = 1; y < 15; y++) for (int x = 1; x < 15; x++) {
+            boolean edge = INVENTORY[y].charAt(x - 1) == '.' || INVENTORY[y].charAt(x + 1) == '.' || INVENTORY[y - 1].charAt(x) == '.' || INVENTORY[y + 1].charAt(x) == '.';
+            if (INVENTORY[y].charAt(x) != '.' && edge) slot.setRGB(x, y, 0xFF7C7C7C);
+        }
         save(slot, textures + "gui/sprites/container/slot/horseshoe.png");
 
         BufferedImage logo = image(256, 256);
         Graphics2D g = logo.createGraphics();
         g.setColor(new Color(0x5B8C3E));
         g.fillRoundRect(0, 0, 256, 256, 48, 48);
-        g.drawImage(scale(icon("classic", METALS.get("diamond")), 13), 24, 24, null);
+        g.drawImage(scale(logo(METALS.get("diamond")), 13), 24, 24, null);
         g.dispose();
         save(logo, "src/main/resources/assets/horse-gear/icon.png");
 
