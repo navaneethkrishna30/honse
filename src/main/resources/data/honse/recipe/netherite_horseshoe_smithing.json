@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "honse:diamond_horseshoe",
+  "result": { "id": "honse:netherite_horseshoe" },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_leather_horseshoe": {
+      "conditions": { "items": [ { "items": "honse:leather_horseshoe" } ] },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": { "recipes": "honse:leather_horseshoe_dyed" },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [ [ "has_the_recipe", "has_leather_horseshoe" ] ],
+  "rewards": { "recipes": [ "honse:leather_horseshoe_dyed" ] }
+}

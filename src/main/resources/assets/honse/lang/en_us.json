@@ -1,0 +1,18 @@
+{
+  "item.honse.leather_horseshoe": "Leather Horseshoe",
+  "item.honse.copper_horseshoe": "Copper Horseshoe",
+  "item.honse.iron_horseshoe": "Iron Horseshoe",
+  "item.honse.golden_horseshoe": "Golden Horseshoe",
+  "item.honse.diamond_horseshoe": "Diamond Horseshoe",
+  "item.honse.netherite_horseshoe": "Netherite Horseshoe",
+  "item.honse.horse_whistle": "Horse Whistle",
+  "item.honse.horse_whistle.calls": "Calls %s",
+  "message.honse.linked": "This whistle now calls %s",
+  "message.honse.not_yours": "Only its owner can link this horse",
+  "message.honse.no_horse": "Right-click your horse with the whistle first",
+  "message.honse.coming": "%s is already on the way",
+  "message.honse.other_dimension": "%s is in another dimension",
+  "message.honse.gone": "%s doesn't answer",
+  "message.honse.ridden": "Someone is riding %s",
+  "message.honse.no_room": "There is no room for %s here"
+}

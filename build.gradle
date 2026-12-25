@@ -3,13 +3,13 @@ plugins {
 }
 
 version = project.mod_version
-group = 'dev.horsegear'
-base { archivesName = 'horse-gear' }
+group = 'dev.honse'
+base { archivesName = 'honse' }
 
 loom {
     splitEnvironmentSourceSets()
     mods {
-        "horse-gear" {
+        "honse" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }

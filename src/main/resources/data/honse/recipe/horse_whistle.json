@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:goat_horn",
+    "minecraft:amethyst_shard",
+    "minecraft:ender_pearl",
+    "minecraft:diamond"
+  ],
+  "result": { "id": "honse:horse_whistle" }
+}

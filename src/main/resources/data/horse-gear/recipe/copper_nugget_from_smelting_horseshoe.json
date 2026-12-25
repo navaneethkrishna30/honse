@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:smelting",
-  "cookingtime": 200,
-  "experience": 0.1,
-  "ingredient": "horse-gear:copper_horseshoe",
-  "result": { "id": "minecraft:copper_nugget" }
-}

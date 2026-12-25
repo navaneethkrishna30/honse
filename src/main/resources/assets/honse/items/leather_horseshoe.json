@@ -1,0 +1,1 @@
+{ "model": { "type": "minecraft:model", "model": "honse:item/leather_horseshoe", "tints": [ { "type": "minecraft:dye", "default": -6265536 } ] } }

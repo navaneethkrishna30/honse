@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": "honse:golden_horseshoe",
+  "result": { "id": "minecraft:gold_nugget" }
+}

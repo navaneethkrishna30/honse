@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_armor",
+  "result": { "id": "honse:leather_horseshoe" },
+  "target": "honse:leather_horseshoe"
+}

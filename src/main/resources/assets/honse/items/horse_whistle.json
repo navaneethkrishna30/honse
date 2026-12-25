@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "honse:item/horse_whistle"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "honse:item/blown_horse_whistle"
+    },
+    "property": "minecraft:using_item"
+  }
+}

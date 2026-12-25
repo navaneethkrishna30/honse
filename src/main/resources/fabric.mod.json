@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "id": "horse-gear",
+  "id": "honse",
   "version": "${version}",
-  "name": "Horse Gear",
-  "description": "Horseshoes, and horse armor that wears out and can be enchanted like your own armor.",
+  "name": "Honse",
+  "description": "Horseshoes, enchantable horse armor, a whistle that calls your horse, and 15 slots for its luggage.",
   "authors": [
     "Nav"
   ],
   "contact": {
-    "homepage": "https://github.com/navaneethkrishna30/horse-gear",
-    "sources": "https://github.com/navaneethkrishna30/horse-gear",
-    "issues": "https://github.com/navaneethkrishna30/horse-gear/issues"
+    "homepage": "https://github.com/navaneethkrishna30/honse",
+    "sources": "https://github.com/navaneethkrishna30/honse",
+    "issues": "https://github.com/navaneethkrishna30/honse/issues"
   },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.horsegear.HorseGear"
+      "dev.honse.Honse"
     ],
     "client": [
-      "dev.horsegear.client.HorseGearClient"
+      "dev.honse.client.HonseClient"
     ]
   },
   "mixins": [
-    "horse-gear.mixins.json",
+    "honse.mixins.json",
     {
-      "config": "horse-gear.client.mixins.json",
+      "config": "honse.client.mixins.json",
       "environment": "client"
     }
   ],
@@ -34,5 +34,5 @@
     "fabric-api": "*",
     "minecraft": ">=26.3"
   },
-  "icon": "assets/horse-gear/icon.png"
+  "icon": "assets/honse/icon.png"
 }

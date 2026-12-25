@@ -1,0 +1,1 @@
+{ "layers": { "horse_body": [ { "dyeable": { "color_when_undyed": -6265536 }, "texture": "honse:leather_horseshoe" }, { "texture": "honse:leather_horseshoe_overlay" } ] } }

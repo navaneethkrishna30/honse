@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "honse:item/leather_horseshoe", "layer1": "honse:item/leather_horseshoe_overlay" } }
