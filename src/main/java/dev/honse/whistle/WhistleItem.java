@@ -1,5 +1,6 @@
 package dev.honse.whistle;
 
+import dev.honse.Config;
 import dev.honse.Honse;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -19,8 +20,6 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 public class WhistleItem extends Item {
-    private static final int COOLDOWN = 60;
-
     public WhistleItem(Properties properties) {
         super(properties);
     }
@@ -49,7 +48,7 @@ public class WhistleItem extends Item {
         }
         if (player instanceof ServerPlayer owner) {
             // Whoever holds the whistle can call the horse away, so only its owner can make one. It can be given away.
-            if (horse.getOwnerReference() != null && !horse.getOwnerReference().getUUID().equals(owner.getUUID())) {
+            if (Config.get().ownerOnly && horse.getOwnerReference() != null && !horse.getOwnerReference().getUUID().equals(owner.getUUID())) {
                 owner.sendOverlayMessage(Component.translatable("message.honse.not_yours"));
                 return InteractionResult.SUCCESS;
             }
@@ -78,9 +77,11 @@ public class WhistleItem extends Item {
         if (player instanceof ServerPlayer caller) {
             Tune.play(caller.level(), caller, Tune.CALL);
             Calls.call(caller, bond);
+            if (Config.get().whistleCooldown > 0) {
+                caller.getCooldowns().addCooldown(whistle, Config.get().whistleCooldown); // tells the client too
+            }
         }
         player.startUsingItem(hand);
-        player.getCooldowns().addCooldown(whistle, COOLDOWN);
         return InteractionResult.CONSUME;
     }
 

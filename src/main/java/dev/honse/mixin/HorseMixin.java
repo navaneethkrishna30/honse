@@ -1,7 +1,7 @@
 package dev.honse.mixin;
 
 import dev.honse.Honse;
-import dev.honse.Luggage;
+import dev.honse.Config;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
@@ -20,11 +20,11 @@ abstract class HorseMixin extends AbstractHorse {
     /** Vanilla only wears down the body armor. */
     @ModifyArg(method = "hurtArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/equine/Horse;doHurtEquipment(Lnet/minecraft/world/damagesource/DamageSource;F[Lnet/minecraft/world/entity/EquipmentSlot;)V"))
     private EquipmentSlot[] honse$wearDownShoes(EquipmentSlot[] slots) {
-        return new EquipmentSlot[]{EquipmentSlot.BODY, Honse.SHOES};
+        return Honse.wornByHit(this.random);
     }
 
     @Override
     public int getInventoryColumns() {
-        return Luggage.COLUMNS;
+        return Config.luggageColumns();
     }
 }

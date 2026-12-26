@@ -1,10 +1,9 @@
 package dev.honse.mixin;
 
 import dev.honse.Honse;
-import dev.honse.Luggage;
+import dev.honse.Config;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.equine.ZombieHorse;
 import net.minecraft.world.level.Level;
@@ -19,11 +18,11 @@ abstract class ZombieHorseMixin extends AbstractHorse {
     /** Vanilla only does this for normal horses. */
     @Override
     public void hurtArmor(DamageSource source, float damage) {
-        this.doHurtEquipment(source, damage, EquipmentSlot.BODY, Honse.SHOES);
+        this.doHurtEquipment(source, damage, Honse.wornByHit(this.random));
     }
 
     @Override
     public int getInventoryColumns() {
-        return Luggage.COLUMNS;
+        return Config.luggageColumns();
     }
 }

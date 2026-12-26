@@ -7,6 +7,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,6 +22,7 @@ final class Places {
     static @Nullable Vec3 find(ServerPlayer player, AbstractHorse horse, float nearest, float farthest) {
         ServerLevel level = player.level();
         RandomSource random = level.getRandom();
+        AbstractHorse scout = scout(horse);
         int paths = 0;
         for (int attempt = 0; attempt < 90 && paths < 10; attempt++) {
             float spread = attempt < 45 ? 40 : 180;
@@ -28,7 +31,7 @@ final class Places {
             Vec3 ground = ground(level, horse, player.getX() - Mth.sin(angle) * distance, player.getY(), player.getZ() + Mth.cos(angle) * distance);
             if (ground != null) {
                 paths++;
-                if (canWalk(horse, ground, player)) {
+                if (canWalk(scout, ground, player)) {
                     return ground;
                 }
             }
@@ -50,16 +53,27 @@ final class Places {
         return null;
     }
 
-    /** Path finding starts where the horse is, so this puts it there for a moment. Nobody sees that. */
-    private static boolean canWalk(AbstractHorse horse, Vec3 from, ServerPlayer player) {
-        Vec3 before = horse.position();
-        boolean grounded = horse.onGround();
-        horse.setPos(from);
-        horse.setOnGround(true);
-        Path path = RunToPlayer.findPath(horse, player);
-        horse.getNavigation().stop();
-        horse.setPos(before);
-        horse.setOnGround(grounded);
+    /**
+     * Path finding starts where a horse is. Moving the real one around for that told players about places it never was,
+     * and they saw it jump around or not at all. This stand-in never enters the world.
+     */
+    private static @Nullable AbstractHorse scout(AbstractHorse horse) {
+        if (!(horse.getType().create(horse.level(), EntitySpawnReason.COMMAND) instanceof AbstractHorse scout)) {
+            return null;
+        }
+        scout.setAge(horse.getAge());
+        scout.getAttribute(Attributes.JUMP_STRENGTH).setBaseValue(horse.getAttributeValue(Attributes.JUMP_STRENGTH));
+        scout.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(horse.getAttributeValue(Attributes.STEP_HEIGHT));
+        scout.setOnGround(true);
+        return scout;
+    }
+
+    private static boolean canWalk(@Nullable AbstractHorse scout, Vec3 from, ServerPlayer player) {
+        if (scout == null) {
+            return true;
+        }
+        scout.setPos(from);
+        Path path = RunToPlayer.findPath(scout, player);
         return path != null && path.canReach();
     }
 

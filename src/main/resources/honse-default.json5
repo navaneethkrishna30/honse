@@ -1,0 +1,61 @@
+// Honse settings. Only the server's file counts. In singleplayer that is your own.
+// Change a value, save, then run /reload in the game or restart the server.
+// Delete this file to get the normal values back. A line you remove uses its normal value.
+{
+  "luggage": {
+    // How much slower a horse gets for every used slot, in percent. 0 to 5.
+    "speed_penalty_percent": 2,
+    // How much lower it jumps for every used slot, in percent. 0 to 5.
+    "jump_penalty_percent": 2,
+    // Slots per horse: 0, 3, 6, 9, 12 or 15. Needs a restart. Items in removed slots stay saved until you add the slots again.
+    "slots": 15
+  },
+
+  "whistle": {
+    // Seconds between two calls. 0 to 1000.
+    "cooldown_seconds": 10,
+    // How far from the player the horse comes out of the ground, in blocks. 3 to 32.
+    "nearest": 8,
+    "farthest": 13,
+    // The horse only hears the whistle this many blocks away. 0 means anywhere in the same dimension.
+    "max_distance": 0,
+    // true: only the owner can link a horse. false: everyone can link every tamed horse.
+    "owner_only": true
+  },
+
+  "gear": {
+    // How often a hit on the horse wears down its armor and horseshoes, in percent. 0 means never. 0 to 100.
+    "wear_percent": 100,
+    // Mending on horse gear uses the experience its rider picks up.
+    "mending_while_riding": true
+  },
+
+  // Which enchantments fit, at the enchanting table and at the anvil. Items that already have others keep them.
+  // "#namespace:tag" adds a whole tag. "*" adds everything that boots or a chestplate can have, also from other mods.
+  "enchantments": {
+    "horseshoes": [
+      "minecraft:protection", "minecraft:fire_protection", "minecraft:blast_protection", "minecraft:projectile_protection",
+      "minecraft:feather_falling", "minecraft:depth_strider", "minecraft:frost_walker", "minecraft:soul_speed",
+      "minecraft:thorns", "minecraft:unbreaking", "minecraft:mending", "minecraft:binding_curse", "minecraft:vanishing_curse"
+    ],
+    "horse_armor": [
+      "minecraft:protection", "minecraft:fire_protection", "minecraft:blast_protection", "minecraft:projectile_protection",
+      "minecraft:thorns", "minecraft:unbreaking", "minecraft:mending", "minecraft:binding_curse", "minecraft:vanishing_curse"
+    ]
+  },
+
+  // "ingredients": in any order, up to 9.
+  // "pattern" and "key": in this shape. A space is an empty slot. Up to 3 rows of 3.
+  // "template", "base" and "addition": at the smithing table.
+  // An ingredient is an item, a tag such as "#minecraft:planks", or a list of items: ["minecraft:coal", "minecraft:charcoal"].
+  // Write false instead of { ... } to turn a recipe off.
+  "recipes": {
+    "horse_whistle": { "ingredients": ["minecraft:goat_horn", "minecraft:amethyst_shard", "minecraft:ender_pearl", "minecraft:diamond"] },
+    "leather_horseshoe": { "pattern": [" X ", "X X", "X X"], "key": { "X": "minecraft:leather" } },
+    "copper_horseshoe": { "pattern": [" X ", "X X", "X X"], "key": { "X": "minecraft:copper_ingot" } },
+    "iron_horseshoe": { "pattern": [" X ", "X X", "X X"], "key": { "X": "minecraft:iron_ingot" } },
+    "golden_horseshoe": { "pattern": [" X ", "X X", "X X"], "key": { "X": "minecraft:gold_ingot" } },
+    "diamond_horseshoe": { "pattern": [" X ", "X X", "X X"], "key": { "X": "minecraft:diamond" } },
+    "netherite_horseshoe": { "template": "minecraft:netherite_upgrade_smithing_template", "base": "honse:diamond_horseshoe", "addition": "#minecraft:netherite_tool_materials" }
+  }
+}

@@ -4,6 +4,9 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.honse.Honse;
 import dev.honse.Luggage;
 import dev.honse.whistle.WhistleItem;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemStackWithSlot;
@@ -19,6 +22,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -32,6 +36,10 @@ abstract class AbstractHorseMixin extends Animal {
 
     @Shadow
     protected SimpleContainer inventory;
+
+    /** Items from slots that the config took away. Kept for when it gives them back. */
+    @Unique
+    private final List<ItemStackWithSlot> honse$stored = new ArrayList<>();
 
     @Shadow
     public abstract boolean isTamed();
@@ -61,13 +69,14 @@ abstract class AbstractHorseMixin extends Animal {
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void honse$saveLuggage(ValueOutput output, CallbackInfo info) {
-        if (Luggage.canCarry((AbstractHorse) (Object) this) && !this.inventory.isEmpty()) {
+        if (Luggage.canCarry((AbstractHorse) (Object) this) && !(this.inventory.isEmpty() && this.honse$stored.isEmpty())) {
             ValueOutput.TypedOutputList<ItemStackWithSlot> items = output.list(Luggage.SAVED_AS, ItemStackWithSlot.CODEC);
             for (int slot = 0; slot < this.inventory.getContainerSize(); slot++) {
                 if (!this.inventory.getItem(slot).isEmpty()) {
                     items.add(new ItemStackWithSlot(slot, this.inventory.getItem(slot)));
                 }
             }
+            this.honse$stored.forEach(items::add);
         }
     }
 
@@ -75,13 +84,22 @@ abstract class AbstractHorseMixin extends Animal {
     private void honse$loadLuggage(ValueInput input, CallbackInfo info) {
         if (Luggage.canCarry((AbstractHorse) (Object) this)) {
             this.inventory.clearContent();
+            this.honse$stored.clear();
             for (ItemStackWithSlot item : input.listOrEmpty(Luggage.SAVED_AS, ItemStackWithSlot.CODEC)) {
                 if (item.isValidInContainer(this.inventory.getContainerSize())) {
                     this.inventory.setItem(item.slot(), item.stack());
+                } else {
+                    this.honse$stored.add(item);
                 }
             }
             Luggage.weighDown((AbstractHorse) (Object) this, this.inventory);
         }
+    }
+
+    @Inject(method = "dropEquipment", at = @At("TAIL"))
+    private void honse$dropStored(ServerLevel level, CallbackInfo info) {
+        this.honse$stored.forEach(item -> this.spawnAtLocation(level, item.stack()));
+        this.honse$stored.clear();
     }
 
     @Inject(method = "aiStep", at = @At("HEAD"))

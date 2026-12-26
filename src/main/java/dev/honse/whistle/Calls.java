@@ -1,5 +1,6 @@
 package dev.honse.whistle;
 
+import dev.honse.Config;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -65,6 +66,8 @@ public final class Calls {
             tell(player, "gone", bond);
         } else if (seen.dimension() != level.dimension()) {
             tell(player, "other_dimension", bond);
+        } else if (tooFar(player, Vec3.atCenterOf(seen.pos()))) {
+            tell(player, "too_far", bond);
         } else {
             level.getChunkSource().addTicketWithRadius(TicketType.PORTAL, ChunkPos.containing(seen.pos()), 1);
             SEARCHES.add(new Search(player, bond, level, server.getTickCount() + SEARCH_TIME));
@@ -79,12 +82,16 @@ public final class Calls {
             tell(player, "ridden", bond);
             return;
         }
+        if (tooFar(player, horse.position())) {
+            tell(player, "too_far", bond);
+            return;
+        }
         if (horse.distanceTo(player) < CLOSE) {
             horse.standIfPossible();
             Effects.neigh(horse);
             return;
         }
-        Vec3 place = Places.find(player, horse, 8, 13);
+        Vec3 place = Places.find(player, horse, Config.get().nearest, Config.get().farthest);
         if (place == null) {
             place = Places.find(player, horse, 4, 8);
         }
@@ -120,6 +127,11 @@ public final class Calls {
         if (now % 600 == 0) {
             Herd.refresh(server);
         }
+    }
+
+    private static boolean tooFar(ServerPlayer player, Vec3 horse) {
+        int limit = Config.get().maxDistance;
+        return limit > 0 && player.position().distanceTo(horse) > limit;
     }
 
     private static void tell(ServerPlayer player, String message, Bond bond) {

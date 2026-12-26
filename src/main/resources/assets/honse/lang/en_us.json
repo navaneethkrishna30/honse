@@ -12,6 +12,7 @@
   "message.honse.no_horse": "Right-click your horse with the whistle first",
   "message.honse.coming": "%s is already on the way",
   "message.honse.other_dimension": "%s is in another dimension",
+  "message.honse.too_far": "%s is too far away to hear it",
   "message.honse.gone": "%s doesn't answer",
   "message.honse.ridden": "Someone is riding %s",
   "message.honse.no_room": "There is no room for %s here"

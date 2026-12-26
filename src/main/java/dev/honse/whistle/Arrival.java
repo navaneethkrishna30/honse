@@ -71,18 +71,28 @@ final class Arrival {
             Effects.sound(this.level, this.place, "entity.warden.emerge", this.horse.getSoundSource(), 1.2F, 1.5F);
         }
         Effects.dig(this.level, this.place, this.time < start ? 12 : 45);
-        if (this.time >= start) {
-            float progress = Math.min(1, (this.time - start) / (float) (end - start));
-            // Two shoves with a pause, as if it had to climb
-            float climbed = progress < 0.45F ? Mth.sin(progress / 0.45F * Mth.HALF_PI) * 0.5F : progress < 0.55F ? 0.5F : 0.5F + Mth.sin((progress - 0.55F) / 0.45F * Mth.HALF_PI) * 0.5F;
-            this.put((climbed - 1) * (this.horse.getBbHeight() + 0.8));
-        }
+        // It waits below from the first moment on. Its old chunk may unload any time, and with it the horse.
+        float progress = Math.clamp((this.time - start) / (float) (end - start), 0, 1);
+        // Two shoves with a pause, as if it had to climb
+        float climbed = progress < 0.45F ? Mth.sin(progress / 0.45F * Mth.HALF_PI) * 0.5F : progress < 0.55F ? 0.5F : 0.5F + Mth.sin((progress - 0.55F) / 0.45F * Mth.HALF_PI) * 0.5F;
+        this.put((climbed - 1) * (this.horse.getBbHeight() + 0.8));
         if (this.time == end) {
             this.horse.standIfPossible();
             Effects.neigh(this.horse);
             Effects.dust(this.level, this.place, 40);
         }
         return this.time >= end + 18;
+    }
+
+    /**
+     * Makes players see it as a new horse. Otherwise they first get it at its old place, maybe thousands of blocks away
+     * where they have no chunks, and are then told to move it.
+     */
+    private void introduce() {
+        if (this.level.getEntity(this.horse.getId()) == this.horse) {
+            this.level.getChunkSource().removeEntity(this.horse);
+            this.level.getChunkSource().addEntity(this.horse);
+        }
     }
 
     /** Holds the horse at the place, this much above it, looking at the player. */
@@ -95,6 +105,7 @@ final class Arrival {
         this.horse.setYHeadRot(turn);
         if (this.horse.position().distanceToSqr(to) > 64) {
             this.horse.teleportTo(to.x, to.y, to.z);
+            this.introduce();
         } else {
             this.horse.setPos(to);
         }

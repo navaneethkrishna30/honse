@@ -35,12 +35,26 @@ Craft any goat horn, an amethyst shard, an ender pearl and a diamond together, i
 
 - Right-click your tamed horse to link the whistle to it. To link another horse, crouch and right-click it with an empty offhand.
 - Blow it, and the horse rises from the ground nearby and gallops to you, from anywhere in the same dimension.
-- It never wears out. There is a short pause of 3 seconds between calls.
+- It never wears out. There is a pause of 10 seconds between calls.
 - Only the horse's owner can link it. The whistle itself can be given away.
 
 ## Luggage
 
-Horses have 15 slots, in their inventory next to the saddle. No chest needed. Every used slot makes the horse 5% slower and its jumps 5% lower, so a full horse has only a quarter of its speed and jump height left.
+Horses have 15 slots, in their inventory next to the saddle. No chest needed. Every used slot makes the horse 2% slower and its jumps 2% lower.
+
+## Settings
+
+The server creates `config/honse.json5` on its first start. In singleplayer it is in your own `config` folder. Each line in it is explained. After a change, run `/reload` or restart the server.
+
+| Section | What you can change |
+|---|---|
+| `luggage` | How much each used slot slows the horse and lowers its jumps, 0 to 5%, and how many slots there are |
+| `whistle` | The pause between calls, 0 to 1000 seconds, where the horse comes out, how far away it hears you, and who can link it |
+| `gear` | How fast horse armor and horseshoes wear down, and Mending while riding |
+| `enchantments` | Which enchantments fit on horseshoes and on horse armor |
+| `recipes` | The recipe of every item, or no recipe at all |
+
+A mistake in the file is named in the log, and the normal value is used. Players don't need the file: the server's settings count for everyone.
 
 ## Good to know
 

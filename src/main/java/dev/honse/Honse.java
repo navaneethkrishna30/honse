@@ -20,6 +20,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -59,6 +60,11 @@ public class Honse implements ModInitializer {
         return Identifier.fromNamespaceAndPath(ID, path);
     }
 
+    /** What a hit wears down this time. */
+    public static EquipmentSlot[] wornByHit(RandomSource random) {
+        return random.nextDouble() < Config.get().wear ? new EquipmentSlot[]{EquipmentSlot.BODY, Honse.SHOES} : new EquipmentSlot[0];
+    }
+
     /** Horses and zombie horses: the same ones that can wear horse armor. */
     public static boolean canWearShoes(Entity entity) {
         return entity.is(EntityTypeTags.CAN_WEAR_HORSE_ARMOR);
@@ -66,6 +72,9 @@ public class Honse implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        Config.load();
+        ConfigEnchantments.init();
+
         Map<Item, ArmorMaterial> shoes = new LinkedHashMap<>();
         leatherHorseshoe = registerShoe("leather", ArmorMaterials.LEATHER, new Item.Properties());
         shoes.put(leatherHorseshoe, ArmorMaterials.LEATHER);

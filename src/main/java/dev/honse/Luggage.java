@@ -13,10 +13,7 @@ import net.minecraft.world.entity.animal.equine.ZombieHorse;
 
 /** Horses carry items like donkeys do, but every used slot makes them slower and their jumps lower. */
 public final class Luggage {
-    /** Times three rows: 15 slots. */
-    public static final int COLUMNS = 5;
     public static final String SAVED_AS = "honse:luggage";
-    private static final double COST_PER_SLOT = 0.05;
     private static final Identifier MODIFIER = Honse.id("luggage");
 
     public static boolean canCarry(AbstractHorse horse) {
@@ -30,11 +27,11 @@ public final class Luggage {
                 used++;
             }
         }
-        double left = 1 - used * COST_PER_SLOT;
-        change(horse, Attributes.MOVEMENT_SPEED, left);
+        change(horse, Attributes.MOVEMENT_SPEED, 1 - used * Config.get().speedPenalty);
+        double heightLeft = 1 - used * Config.get().jumpPenalty;
         AttributeInstance jump = horse.getAttribute(Attributes.JUMP_STRENGTH);
         if (jump != null) {
-            change(horse, Attributes.JUMP_STRENGTH, used == 0 ? 1 : jumpFactor(jump.getBaseValue(), left));
+            change(horse, Attributes.JUMP_STRENGTH, heightLeft == 1 ? 1 : jumpFactor(jump.getBaseValue(), heightLeft));
         }
     }
 

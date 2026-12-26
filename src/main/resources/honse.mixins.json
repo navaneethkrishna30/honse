@@ -10,6 +10,7 @@
     "MobAccessor",
     "MobMixin",
     "PowderSnowBlockMixin",
+    "RecipeManagerMixin",
     "ZombieHorseMixin"
   ],
   "injectors": {
